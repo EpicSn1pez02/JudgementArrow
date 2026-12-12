@@ -11,7 +11,7 @@ using UnityEngine;
 namespace JudgementArrow
 {
     /// <summary>
-    /// What a bolt hurts (server): creatures, the combat dummy, and players when the server has PvP on, within
+    /// What a bolt hurts (server): creatures, the combat dummy, and players (all but the archer; PvP only if PlayersNeedPvP), within
     /// <c>HitRadius</c> of where it lands. Buildings and other things with health are left alone (no griefing).
     /// Delivered as a real impact, like the RuneCast Rifle's shot, so armour, weaknesses and creature reactions apply.
     /// </summary>
@@ -61,9 +61,11 @@ namespace JudgementArrow
                     PlayerController victim = target is FakePlayerHealth ? null : target.GetComponentInParent<PlayerController>();
                     if (victim != null)
                     {
-                        if (settings != null && !settings.IsPVPEnabled) { if (Core.Verbose.Value) Core.Log.Msg($"{what} missed {t.Value}: PvP is off."); continue; }
-                        if (!Core.HurtShooter.Value && victim.NetworkPlayer?.UserInfo != null && victim.NetworkPlayer.UserInfo.Identifier == archerId) continue;
-                        if (settings != null) damage *= settings.PVPMultiplier;
+                        bool pvp = settings == null || settings.IsPVPEnabled;
+                        if (Core.PlayersNeedPvP.Value && !pvp) { if (Core.Verbose.Value) Core.Log.Msg($"{what} missed {t.Value}: PvP is off."); continue; }
+                        if (!Core.HurtShooter.Value && victim.NetworkPlayer?.UserInfo != null && victim.NetworkPlayer.UserInfo.Identifier == archerId)
+                        { if (Core.Verbose.Value) Core.Log.Msg($"{what} spared {t.Value}: they shot the arrow."); continue; }
+                        if (pvp && settings != null) damage *= settings.PVPMultiplier;
                     }
                     Vector3 down = Vector3.down;
                     var hit = new ImpactHit(damage, 0f, 1f, 1f, DetectorOf(target), type, point, Vector3.up, down, null, source, null);

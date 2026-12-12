@@ -3,7 +3,7 @@ using System.IO;
 using MelonLoader;
 using MelonLoader.Utils;
 
-[assembly: MelonInfo(typeof(JudgementArrow.Core), "Judgement Arrow", "1.6.0", "Epic")]
+[assembly: MelonInfo(typeof(JudgementArrow.Core), "Judgement Arrow", "1.6.1", "Epic")]
 [assembly: MelonGame("Alta", "A Township Tale")]
 
 namespace JudgementArrow
@@ -39,6 +39,7 @@ namespace JudgementArrow
         internal static MelonPreferences_Entry<float> VerdictRadius;
         internal static MelonPreferences_Entry<bool> SkyDarkens;
         internal static MelonPreferences_Entry<bool> HurtShooter;
+        internal static MelonPreferences_Entry<bool> PlayersNeedPvP;
         // look (client)
         internal static MelonPreferences_Entry<bool> HandFlip;
         internal static MelonPreferences_Entry<string> HandLook;
@@ -67,7 +68,8 @@ namespace JudgementArrow
             VerdictDamage = cat.CreateEntry("VerdictDamage", 90f, description: "Health the final verdict (the huge last strike in the middle) takes off everything it hits (server).");
             VerdictRadius = cat.CreateEntry("VerdictRadius", 7f, description: "The final verdict hurts creatures (and players, with PvP on) within this many metres of the middle (server).");
             SkyDarkens = cat.CreateEntry("SkyDarkens", true, description: "Dim the sunlight and sky while a storm is near you (client; only your own view).");
-            HurtShooter = cat.CreateEntry("HurtShooter", false, description: "Whether the player who called the storm can be hit by it (server; needs PvP on).");
+            HurtShooter = cat.CreateEntry("HurtShooter", false, description: "Whether the player who called the storm can be hit by it (server).");
+            PlayersNeedPvP = cat.CreateEntry("PlayersNeedPvP", false, description: "Only hurt players when the server has PvP on (server). Off: the lightning hurts every player but the archer.");
             HandFlip = cat.CreateEntry("HandFlip", false, description: "Turn on if the game hand in the sky shows the back of the hand where the palm should be (client).");
             HandLook = cat.CreateEntry("HandLook", "game", description: "The hand in the sky: game = your character's own hand and skin, glow = the same hand as golden light, built-in = the hand made in code (client).");
             Volume = cat.CreateEntry("Volume", 0.8f, description: "Loudness of the thunder, rumble and choir, 0 to 1 (client).");
